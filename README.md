@@ -32,6 +32,20 @@ After the first native development build, `npm start` starts Metro for ordinary 
 
 For an offline cold-start check, install a build with its JavaScript bundled. Use `npx expo run:android --variant release` on Android or `npx expo run:ios --configuration Release` on a Mac. These are local verification builds. Store distribution requires the platform’s signing and release setup.
 
+## Build an APK on GitHub
+
+The [Build Android APK](.github/workflows/android-apk.yml) workflow builds a release APK in GitHub Actions. It needs no Expo account or secrets.
+
+- **Manual build:** open the repository's **Actions** tab, select **Build Android APK**, and choose **Run workflow**. When the run finishes, download the APK from the run's **Artifacts** section. Artifacts are kept for 30 days.
+- **Release build:** push a version tag. The workflow attaches the APK to a new GitHub Release.
+
+```sh
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+The APK is signed with the Expo template's debug keystore. It installs on any Android 7+ phone with "Install unknown apps" allowed, and later builds install over it. It is not suitable for Google Play, which requires your own upload key.
+
 ## Using the ledger
 
 - **Add transaction** opens with Expense, today’s local date, and the amount field focused. Pick a category and save. Expand Details for the account, note, date, and friend. Tapping a saved row opens editing. After deletion, use Undo on a main tab.

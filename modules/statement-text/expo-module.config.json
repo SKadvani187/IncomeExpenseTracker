@@ -1,0 +1,5 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": { "modules": ["StatementTextModule"] },
+  "android": { "modules": ["app.daybook.pdf.StatementTextModule"] }
+}

@@ -6,6 +6,11 @@ group = 'app.daybook.pdf'
 version = '1.0.0'
 android {
   namespace 'app.daybook.pdf'
-  defaultConfig { versionCode 1; versionName '1.0.0' }
+  defaultConfig {
+    versionCode 1
+    versionName '1.0.0'
+    // Applied to the app's R8 pass so pdfbox-android survives release minification.
+    consumerProguardFiles 'consumer-rules.pro'
+  }
 }
 dependencies { implementation 'com.tom-roush:pdfbox-android:2.0.27.0' }
